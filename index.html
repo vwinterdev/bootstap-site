@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap - Как использовать</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        .feature-card {
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        .carousel-item img {
+            height: 400px;
+            object-fit: cover;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-bootstrap-fill me-2"></i>
+                Bootstrap Guide
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">О Bootstrap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#components">Компоненты</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#examples">Примеры</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главная секция -->
+    <section id="home" class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-4">Добро пожаловать в мир Bootstrap!</h1>
+            <p class="lead mb-4">Изучите основы самого популярного CSS фреймворка для создания современных веб-сайтов</p>
+            <div class="alert alert-info d-inline-block">
+                <i class="bi bi-person-circle me-2"></i>
+                <strong>Сайт создал: АКУЛИНИН ВЛАДИСЛАВ</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- О Bootstrap -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title">Что такое Bootstrap?</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card feature-card shadow">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-lightning-charge text-primary me-2"></i>
+                                Быстрая разработка
+                            </h5>
+                            <p class="card-text">Bootstrap предоставляет готовые компоненты и утилиты, которые значительно ускоряют процесс разработки веб-сайтов.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card feature-card shadow">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-phone text-success me-2"></i>
+                                Адаптивность
+                            </h5>
+                            <p class="card-text">Встроенная система сеток и утилиты для создания полностью адаптивных сайтов, которые отлично выглядят на всех устройствах.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-4">
+                    <div class="card feature-card shadow">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-palette text-warning me-2"></i>
+                                Кастомизация
+                            </h5>
+                            <p class="card-text">Легко настраиваемые переменные CSS и система тем позволяют создать уникальный дизайн под ваши потребности.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-4">
+                    <div class="card feature-card shadow">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="bi bi-people text-info me-2"></i>
+                                Сообщество
+                            </h5>
+                            <p class="card-text">Большое сообщество разработчиков, множество плагинов и расширений, а также активная поддержка.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Карусель с примерами -->
+    <section id="examples" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">Примеры компонентов Bootstrap</h2>
+            <div id="bootstrapCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#bootstrapCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#bootstrapCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#bootstrapCarousel" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#bootstrapCarousel" data-bs-slide-to="3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h3>Кнопки и формы</h3>
+                                    <p>Bootstrap предоставляет стилизованные кнопки, формы и элементы ввода с различными размерами и цветами.</p>
+                                    <div class="d-flex gap-2 flex-wrap">
+                                        <button class="btn btn-primary">Primary</button>
+                                        <button class="btn btn-secondary">Secondary</button>
+                                        <button class="btn btn-success">Success</button>
+                                        <button class="btn btn-danger">Danger</button>
+                                        <button class="btn btn-warning">Warning</button>
+                                        <button class="btn btn-info">Info</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Пример формы</h5>
+                                            <form>
+                                                <div class="mb-3">
+                                                    <label for="email" class="form-label">Email</label>
+                                                    <input type="email" class="form-control" id="email">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label for="password" class="form-label">Пароль</label>
+                                                    <input type="password" class="form-control" id="password">
+                                                </div>
+                                                <button type="submit" class="btn btn-primary">Войти</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h3>Карточки и модальные окна</h3>
+                                    <p>Карточки - это гибкий и расширяемый контейнер контента с множеством вариантов.</p>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                        Открыть модальное окно
+                                    </button>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <img src="https://via.placeholder.com/300x200/007bff/ffffff?text=Bootstrap+Card" class="card-img-top" alt="...">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Заголовок карточки</h5>
+                                            <p class="card-text">Это пример карточки Bootstrap с изображением и текстом.</p>
+                                            <a href="#" class="btn btn-primary">Подробнее</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h3>Навигация и хлебные крошки</h3>
+                                    <p>Bootstrap предоставляет различные компоненты навигации для создания интуитивных интерфейсов.</p>
+                                    <nav aria-label="breadcrumb">
+                                        <ol class="breadcrumb">
+                                            <li class="breadcrumb-item"><a href="#">Главная</a></li>
+                                            <li class="breadcrumb-item"><a href="#">Библиотека</a></li>
+                                            <li class="breadcrumb-item active">Данные</li>
+                                        </ol>
+                                    </nav>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="list-group">
+                                        <a href="#" class="list-group-item list-group-item-action active">
+                                            <div class="d-flex w-100 justify-content-between">
+                                                <h5 class="mb-1">Активный элемент списка</h5>
+                                                <small>3 дня назад</small>
+                                            </div>
+                                            <p class="mb-1">Описание активного элемента списка.</p>
+                                        </a>
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            <div class="d-flex w-100 justify-content-between">
+                                                <h5 class="mb-1">Второй элемент</h5>
+                                                <small class="text-muted">Неделю назад</small>
+                                            </div>
+                                            <p class="mb-1">Описание второго элемента списка.</p>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h3>Алерты и уведомления</h3>
+                                    <p>Предоставляйте контекстную обратную связь пользователям с помощью гибких компонентов уведомлений.</p>
+                                    <div class="alert alert-success" role="alert">
+                                        <i class="bi bi-check-circle me-2"></i>
+                                        Успешно! Операция выполнена.
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                        <i class="bi bi-exclamation-triangle me-2"></i>
+                                        <strong>Внимание!</strong> Это важное предупреждение.
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                    <div class="progress mb-3">
+                                        <div class="progress-bar" role="progressbar" style="width: 75%"></div>
+                                    </div>
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Загрузка...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#bootstrapCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#bootstrapCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Компоненты -->
+    <section id="components" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title">Основные компоненты</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-grid-3x3-gap-fill text-primary" style="font-size: 3rem;"></i>
+                            <h5 class="card-title mt-3">Система сеток</h5>
+                            <p class="card-text">12-колоночная адаптивная система сеток для создания макетов любой сложности.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-type text-success" style="font-size: 3rem;"></i>
+                            <h5 class="card-title mt-3">Типографика</h5>
+                            <p class="card-text">Готовые стили для заголовков, абзацев, списков и других текстовых элементов.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-palette text-warning" style="font-size: 3rem;"></i>
+                            <h5 class="card-title mt-3">Цветовая схема</h5>
+                            <p class="card-text">Встроенная цветовая палитра с семантическими цветами для различных состояний.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как начать -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center section-title">Как начать использовать Bootstrap</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="accordion" id="gettingStartedAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    <i class="bi bi-download me-2"></i>
+                                    1. Подключение Bootstrap
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#gettingStartedAccordion">
+                                <div class="accordion-body">
+                                    <p>Подключите Bootstrap через CDN или скачайте файлы:</p>
+                                    <pre><code>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    <i class="bi bi-layout-text-window-reverse me-2"></i>
+                                    2. Создание макета
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#gettingStartedAccordion">
+                                <div class="accordion-body">
+                                    <p>Используйте систему сеток для создания адаптивных макетов:</p>
+                                    <pre><code>&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-md-6"&gt;Колонка 1&lt;/div&gt;
+    &lt;div class="col-md-6"&gt;Колонка 2&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    <i class="bi bi-puzzle me-2"></i>
+                                    3. Добавление компонентов
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#gettingStartedAccordion">
+                                <div class="accordion-body">
+                                    <p>Добавляйте готовые компоненты: кнопки, формы, карточки, модальные окна и многое другое.</p>
+                                    <pre><code>&lt;button class="btn btn-primary"&gt;Кнопка&lt;/button&gt;
+&lt;div class="card"&gt;
+  &lt;div class="card-body"&gt;Содержимое карточки&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Bootstrap Guide</h5>
+                    <p>Изучайте Bootstrap и создавайте современные веб-сайты!</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">
+                        <i class="bi bi-person-circle me-2"></i>
+                        Сайт создал: <strong>АКУЛИНИН ВЛАДИСЛАВ</strong>
+                    </p>
+                    <p class="mb-0">
+                        <i class="bi bi-calendar me-2"></i>
+                        © 2024 Bootstrap Guide
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно -->
+    <div class="modal fade" id="exampleModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Пример модального окна</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Это пример модального окна Bootstrap. Модальные окна используются для отображения важной информации или форм.</p>
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Модальные окна можно легко настроить и кастомизировать под ваши потребности.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                    <button type="button" class="btn btn-primary">Сохранить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
